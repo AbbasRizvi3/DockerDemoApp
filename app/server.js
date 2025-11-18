@@ -1,4 +1,5 @@
 let express = require('express');
+let cors = require('cors');
 let path = require('path');
 let fs = require('fs');
 let MongoClient = require('mongodb').MongoClient;
@@ -9,6 +10,10 @@ app.use(bodyParser.urlencoded({
   extended: true
 }));
 app.use(bodyParser.json());
+
+app.use(cors({
+  origin: "http://127.0.0.1:5500"  // your frontend origin
+}));
 
 app.get('/', function (req, res) {
     res.sendFile(path.join(__dirname, "index.html"));
